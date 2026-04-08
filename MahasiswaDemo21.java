@@ -1,16 +1,21 @@
-import java.util.Scanner;   // PERUBAHAN
+import java.util.Scanner;
 
 public class MahasiswaDemo21 {
 
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        Scanner sc = new Scanner(System.in);   // PERUBAHAN
+        System.out.print("Masukkan jumlah mahasiswa: ");
+        int jml = sc.nextInt();
+        sc.nextLine();
 
-        MahasiswaBerprestasi21 list = new MahasiswaBerprestasi21();
+        // Deklarasikan SEKALI saja dengan jumlah inputan
+        MahasiswaBerprestasi21 list = new MahasiswaBerprestasi21(jml);
 
         System.out.println("Masukkan data mahasiswa");
 
-        for(int i = 0; i < 5; i++){   // PERUBAHAN
+        // Gunakan 'jml' sebagai batas perulangan
+        for(int i = 0; i < jml; i++){ 
             System.out.println("Data mahasiswa ke-" + (i+1));
 
             System.out.print("NIM : ");
@@ -27,38 +32,29 @@ public class MahasiswaDemo21 {
             sc.nextLine();
 
             Mahasiswa21 m = new Mahasiswa21(nim, nama, kelas, ipk);
-
             list.tambah(m);
-
             System.out.println();
         }
 
-        System.out.println("Data mahasiswa sebelum sorting");
-        list.tampil();
-
-        System.out.println("Data setelah Bubble Sort (Descending)");
-        list.bubbleSort();
-        list.tampil();
-
-        System.out.println("Data setelah Selection Sort (Ascending)");
-        list.selectionSort();
-        list.tampil();
-
+        // ... (proses sorting tetap sama)
         System.out.println("Data setelah Insertion Sort (Ascending)");
         list.insertionSort();
         list.tampil();
 
         System.out.println("-----------------------------------");
-        System.out.println("Pencarian data");
-        System.out.println("-----------------------------------");
-
         System.out.print("Masukkan IPK mahasiswa yang dicari: ");
         double cari = sc.nextDouble();
 
-        System.out.println("Menggunakan sequential search");
-
+        System.out.println("Menggunakan Sequential Search");
         int posisi = list.sequentialSearching(cari);
         list.tampilPosisi(cari, posisi);
-        list.tampilDataSearch(cari, posisi);
+
+        System.out.println("===================================");
+        System.out.println("Menggunakan Binary Search");
+        
+        // Gunakan (jml - 1) sebagai indeks terakhir
+        int posisiBinary = list.findBinarySearch(cari, 0, jml - 1);
+        list.tampilPosisi(cari, posisiBinary);
+        list.tampilDataSearch(cari, posisiBinary);
     }
 }
